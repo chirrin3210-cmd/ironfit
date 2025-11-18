@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="12dp">
+
+    <!-- TOOLBAR SUPERIOR -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarAsistenciaLista"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:title="Asistencias"
+        android:titleTextColor="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- BUSCADOR -->
+    <EditText
+        android:id="@+id/etBuscar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Buscar miembro..."
+        android:padding="8dp"
+        android:background="@android:drawable/edit_text"
+        app:layout_constraintTop_toBottomOf="@id/toolbarAsistenciaLista"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- FILTROS -->
+    <RadioGroup
+        android:id="@+id/rgFiltros"
+        android:orientation="horizontal"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/etBuscar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <RadioButton
+            android:id="@+id/rbHoy"
+            android:text="Hoy"
+            android:checked="true"/>
+
+        <RadioButton
+            android:id="@+id/rbSemana"
+            android:text="Semana"/>
+
+        <RadioButton
+            android:id="@+id/rbMes"
+            android:text="Mes"/>
+
+        <RadioButton
+            android:id="@+id/rbRango"
+            android:text="Rango"/>
+    </RadioGroup>
+
+    <!-- SELECTOR DE FECHAS -->
+    <LinearLayout
+        android:id="@+id/layoutRango"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/rgFiltros"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/btnDesde"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Desde"/>
+
+        <Button
+            android:id="@+id/btnHasta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hasta"/>
+
+    </LinearLayout>
+
+
+    <!-- LISTA -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerAsistencias"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/layoutRango"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

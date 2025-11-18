@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_margin="8dp" android:padding="8dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView android:id="@+id/tvNombre" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nombre" android:textStyle="bold" android:textSize="16sp"/>
+        <TextView android:id="@+id/tvTelefono" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Teléfono" android:layout_marginTop="4dp"/>
+        <TextView android:id="@+id/tvMembresia" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Membresía" android:layout_marginTop="4dp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnEditar" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Editar"/>
+            <View android:layout_width="8dp" android:layout_height="match_parent"/>
+            <Button android:id="@+id/btnEliminar" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Eliminar"/>
+            <View android:layout_width="8dp" android:layout_height="match_parent"/>
+            <Button android:id="@+id/btnAsistencia" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Asistir"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
